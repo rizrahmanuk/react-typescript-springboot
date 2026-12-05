@@ -1,8 +1,8 @@
 import React, {HTMLAttributes, useReducer} from 'react';
-import logo from './logo.svg';
 import './App.css';
 import {JSX} from 'react/jsx-runtime';
-import {GetOfficers} from "./officer-input";
+import Login from "./Login";
+import  { useNavigate } from 'react-router-dom'
 
 // Narrow the tags to p, span, h1, etc
 type AS = Extract<keyof JSX.IntrinsicElements, 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5'>;
@@ -33,31 +33,39 @@ function HTMLTag({as: As, ...otherProps}: HTMLTagProps) {
 }
 
 function App() {
+
+    const navigate = useNavigate();
     return (
-        <div className="App">
-            <header className="App-header">
-                <img src={logo} className="App-logo" alt="logo"/>
-                <p>
-                    Edit <code>src/App.tsx</code> and save to reload.
-                </p>
-                <a
-                    className="App-link"
-                    href="https://reactjs.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Learn React
-                </a>
-                <UpCounter/>
-                {/*<Text children={<GetOfficers/>} key={'xxxx'} as={'p'}/>*/}
-                {/*<Text as={"h1"} children={ <text> <GetOfficers/> </text>} key={"12345"}/>*/}
-            </header>
-            <div className="App-content">
-                <GetOfficers/>
+        <div>
+            <div className="App">
+                <header className="App-header">
+                    {/*<img src={logo} className="App-logo" alt="logo"/>*/}
+                    <p>
+                        Edit <code>src/App.tsx</code> and save to reload.
+                    </p>
+                </header>
+                    {/*<a*/}
+                    {/*    className="App-link"*/}
+                    {/*    href="https://reactjs.org"*/}
+                    {/*    target="_blank"*/}
+                    {/*    rel="noopener noreferrer"*/}
+                    {/*>*/}
+                    {/*    Learn React*/}
+                    {/*</a>*/}
+                    <div className="App-content">
+                        <Login/>
+                    </div>
+                    <UpCounter/>
+                    {/*<Text children={<GetOfficers/>} key={'xxxx'} as={'p'}/>*/}
+                    {/*<Text as={"h1"} children={ <text> <GetOfficers/> </text>} key={"12345"}/>*/}
+
+                <button onClick={() => navigate('dashboard')}>go to Dashboard</button>
+
             </div>
+
         </div>
 
-    )
+    );
 }
 export default App;
 
