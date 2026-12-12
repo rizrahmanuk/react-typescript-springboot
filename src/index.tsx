@@ -1,18 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import {
-    createBrowserRouter,
-    RouterProvider,
-    Routes, Route,
-    BrowserRouter
-} from "react-router-dom";
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-// import Login from "./Login";
-import Dashboard from "./pages/dashboard";
-import {GetOfficers} from "./officer-input";
-import Login from "./Login";
+
 
 // @ts-ignore
 ReactDOM.createRoot(document.getElementById("root")).render(
