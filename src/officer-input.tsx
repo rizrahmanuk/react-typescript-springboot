@@ -19,9 +19,10 @@ export function GetOfficers() {
     <>
         { loading && <div>Loading...</div> }
     {
-        data !== null && <div>
-            <input type={"text"} autoComplete={"cc-given-name"} name={'given_name'} defaultValue={givenName}/></div>
+        data !== null && <div> <input type={"text"} autoComplete={"cc-given-name"} name={'given_name'} defaultValue={givenName}/></div>
     }
+        {data == null &&  <div><text>No data</text></div>}
     </>
+
     )
  }

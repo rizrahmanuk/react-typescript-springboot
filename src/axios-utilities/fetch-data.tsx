@@ -1,8 +1,16 @@
 import axios from 'axios';
-import {useEffect, useState} from "react";
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+} from "react";
+
 
 function useFetch(url: string){
 
+    const AuthContext = createContext('light');
     const [data,setData] = useState(null)
     const [error,setError] = useState(null)
     const [loading,setLoading] = useState(false)
