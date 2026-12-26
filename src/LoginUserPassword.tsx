@@ -11,6 +11,7 @@ const signIn: (provider: AuthProvider, formData: FormData) => void = async (
     provider,
     formData,
 ) => {
+    
     const promise = new Promise<void>((resolve) => {
         setTimeout(() => {
             alert(

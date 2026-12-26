@@ -1,8 +1,8 @@
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { useAuth } from "./provider/authProvider";
 import { ProtectedRoute } from "./ProtectedRoute";
-import {Home} from "./Home";
-import Login from "./Login";
+import Home from "./Home";
+import LoginPage from "./LoginPage";
 
 const Routes = () => {
     const { token } = useAuth();
@@ -10,12 +10,12 @@ const Routes = () => {
     // Define public routes accessible to all users
     const routesForPublic = [
         {
-            path: "/service",
-            element: <div>Service Page</div>,
+            path: "/",
+            element: <LoginPage/>,
         },
         {
-            path: "/about-us",
-            element: <div>About Us</div>,
+            path: "/home",
+            element: <Home/>,
         },
     ];
 
@@ -26,13 +26,13 @@ const Routes = () => {
             element: <ProtectedRoute />, // Wrap the component in ProtectedRoute
             children: [
                 {
-                    path: "/",
+                    path: "/home",
                     // element: <div>User Home Page</div>,
                     element: <Home/>,
                 },
                 {
                     path: "/login",
-                    element: <Login/>,
+                    element: <LoginPage/>,
                 },
                 {
                     path: "/logout",
@@ -44,14 +44,13 @@ const Routes = () => {
 
     // Define routes accessible only to non-authenticated users
     const routesForNotAuthenticatedOnly = [
+
         {
             path: "/",
-            element: <Home/>,
+            element: <LoginPage/>
         },
-        {
-            path: "/login",
-            element: <Login/>,
-        },
+        {path: "/home", element: <Home/>},
+
     ];
 
     // Combine and conditionally include routes based on authentication status

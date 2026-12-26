@@ -36,3 +36,32 @@
     transform: rotate(360deg);
   }
 }
+
+
+.login-page {
+  font-family: Arial, sans-serif;
+  margin: 50px auto;
+  max-width: 400px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-image: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%);
+  text-align: center;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+input {
+  width: calc(100% - 20px);
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
