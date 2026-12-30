@@ -1,6 +1,6 @@
 import {useAuth} from "./provider/authProvider";
 import {useNavigate, Outlet} from "react-router-dom";
-import Home from "./Home";
+import Home from "./pages/Home";
 import LoginPage from "./LoginPage";
 
 export const ProtectedRoute = () => {

@@ -1,8 +1,9 @@
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import { useAuth } from "./provider/authProvider";
 import { ProtectedRoute } from "./ProtectedRoute";
-import Home from "./Home";
+import Home from "./pages/Home";
 import LoginPage from "./LoginPage";
+import HomeEdit from "./pages/HomeEdit";
 
 const Routes = () => {
     const { token } = useAuth();
@@ -17,6 +18,10 @@ const Routes = () => {
             path: "/home",
             element: <Home/>,
         },
+        {
+            path: "/home-edit",
+            element: <HomeEdit/>
+        }
     ];
 
     // Define routes accessible only to authenticated users
